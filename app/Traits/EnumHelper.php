@@ -26,4 +26,9 @@ trait EnumHelper
     {
         return Str::title(Str::replace('-', ' ', $this->value));
     }
+
+    public static function random(): self
+    {
+        return self::cases()[array_rand(self::cases())];
+    }
 }

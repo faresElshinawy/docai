@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Filament\Resources\DocumentTemplates\Schemas;
+namespace App\Filament\Consumer\Resources\DocumentTemplates\Schemas;
 
 use App\Enums\DocumentTemplateType;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
@@ -22,7 +21,7 @@ class DocumentTemplateForm
 
                 TextInput::make('version')
                     ->required()
-                    ->disabled(fn ($get) => $get('is_system_template')),
+                    ->disabled(),
 
                 RichEditor::make('content')
                     ->required()
@@ -39,7 +38,18 @@ class DocumentTemplateForm
                         'redo',
                         'undo',
                     ])
-                    ->extraAttributes(['style' => 'min-height: 400px'])
+                    ->extraAttributes([
+                        'style' => '
+                            min-height: 400px;
+                            padding: 12px;
+                            border-radius: 6px;
+                            border: 1px solid #d1d5db;
+                            font-family: ui-monospace, monospace;
+                            font-size: 0.95rem;
+                            line-height: 1.5;
+                            overflow-x: auto;
+                        '
+                    ])
                     ->disabled(fn ($get) => $get('is_system_template')),
 
                 Toggle::make('is_system_template')

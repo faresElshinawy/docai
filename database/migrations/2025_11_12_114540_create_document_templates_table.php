@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('document_templates', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('version');
+            $table->double('version')->default(1.0);
             $table->text('content');
             $table->boolean('is_system_template')->default(false)->comment('specify if the template is predefined by system');
             $table->foreignId('reference_template_id')->nullable()->constrained('document_templates')->comment('specify the document template this instance is copied from.');

@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\DocumentTemplates\Schemas;
+namespace App\Filament\Consumer\Resources\DocumentTemplates\Schemas;
 
 use App\Enums\DocumentTemplateType;
-use Filament\Forms\Components\Textarea;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
@@ -49,11 +48,22 @@ class DocumentTemplateInfolist
                     ->label('Updated At')
                     ->dateTime('d M Y, h:i A'),
 
-                Textarea::make('content')
-                ->label('Content')
-                    ->rows(15)
-                    ->columnSpanFull()
-                    ->disabled(),
+                TextEntry::make('content')
+                    ->label('Content')
+                    ->wrap()
+                    ->extraAttributes([
+                        'style' => '
+                            white-space: pre-wrap;
+                            padding: 12px;
+                            border-radius: 6px;
+                            border: 1px solid #d1d5db;
+                            font-family: ui-monospace, monospace;
+                            font-size: 0.95rem;
+                            line-height: 1.5;
+                            overflow-x: auto;
+                        '
+                    ])
+                    ->columnSpanFull(),
             ]);
     }
 }

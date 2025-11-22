@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Filament\Resources\DocumentTemplates\Pages;
+namespace App\Filament\Consumer\Resources\DocumentTemplates\Pages;
 
-use App\Filament\Resources\DocumentTemplates\DocumentTemplateResource;
 use Filament\Actions\EditAction;
+use App\Filament\Actions\CloneAction;
 use Filament\Resources\Pages\ViewRecord;
+use App\Filament\Consumer\Resources\DocumentTemplates\DocumentTemplateResource;
 
 class ViewDocumentTemplate extends ViewRecord
 {
@@ -13,7 +14,7 @@ class ViewDocumentTemplate extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            EditAction::make(),
+            EditAction::make()
         ];
     }
 }

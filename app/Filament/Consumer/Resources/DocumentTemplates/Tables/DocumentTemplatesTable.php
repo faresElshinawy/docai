@@ -1,18 +1,21 @@
 <?php
 
-namespace App\Filament\Resources\DocumentTemplates\Tables;
+namespace App\Filament\Consumer\Resources\DocumentTemplates\Tables;
 
+use Filament\Tables\Table;
+use Filament\Actions\Action;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use App\Enums\DocumentTemplateType;
+use App\Filament\Actions\CloneAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
-use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Notifications\Notification;
 use Filament\Tables\Filters\TrashedFilter;
-use Filament\Tables\Table;
+use Filament\Actions\ForceDeleteBulkAction;
 
 class DocumentTemplatesTable
 {
@@ -74,6 +77,9 @@ class DocumentTemplatesTable
                 DeleteBulkAction::make(),
                 ForceDeleteBulkAction::make(),
                 RestoreBulkAction::make(),
+                CloneAction::make()
+                ->requiresConfirmation(),
+
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

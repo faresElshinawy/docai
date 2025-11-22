@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\DocumentTemplates\Pages;
+namespace App\Filament\Consumer\Resources\DocumentTemplates\Pages;
 
-use App\Filament\Resources\DocumentTemplates\DocumentTemplateResource;
+use App\Filament\Consumer\Resources\DocumentTemplates\DocumentTemplateResource;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateDocumentTemplate extends CreateRecord

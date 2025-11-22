@@ -1,22 +1,23 @@
 <?php
 
-namespace App\Filament\Resources\DocumentTemplates;
+namespace App\Filament\Consumer\Resources\DocumentTemplates;
 
-use App\Filament\Resources\DocumentTemplates\Pages\CreateDocumentTemplate;
-use App\Filament\Resources\DocumentTemplates\Pages\EditDocumentTemplate;
-use App\Filament\Resources\DocumentTemplates\Pages\ListDocumentTemplates;
-use App\Filament\Resources\DocumentTemplates\Pages\ViewDocumentTemplate;
-use App\Filament\Resources\DocumentTemplates\Schemas\DocumentTemplateForm;
-use App\Filament\Resources\DocumentTemplates\Schemas\DocumentTemplateInfolist;
-use App\Filament\Resources\DocumentTemplates\Tables\DocumentTemplatesTable;
-use App\Models\DocumentTemplate;
 use BackedEnum;
-use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Filament\Schemas\Schema;
+use App\Models\DocumentTemplate;
+use Filament\Resources\Resource;
+use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Consumer\Resources\DocumentTemplates\Pages\EditDocumentTemplate;
+use App\Filament\Consumer\Resources\DocumentTemplates\Pages\ViewDocumentTemplate;
+use App\Filament\Consumer\Resources\DocumentTemplates\Pages\ListDocumentTemplates;
+use App\Filament\Consumer\Resources\DocumentTemplates\Pages\CreateDocumentTemplate;
+use App\Filament\Consumer\Resources\DocumentTemplates\Schemas\DocumentTemplateForm;
+use App\Filament\Consumer\Resources\DocumentTemplates\Tables\DocumentTemplatesTable;
+use App\Filament\Consumer\Resources\DocumentTemplates\Schemas\DocumentTemplateInfolist;
 
 class DocumentTemplateResource extends Resource
 {
@@ -63,6 +64,10 @@ class DocumentTemplateResource extends Resource
         return parent::getRecordRouteBindingEloquentQuery()
             ->withoutGlobalScopes([
                 SoftDeletingScope::class,
-            ]);
+            ])
+            ->where(function ($query) {
+                $query->where('author_id', Auth::id())
+                    ->orWhere('is_system_template', true);
+            });
     }
 }
